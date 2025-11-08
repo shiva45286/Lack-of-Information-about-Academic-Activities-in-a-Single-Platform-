@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard - Academic Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="dashboard-body">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h2>Teacher Hub</h2>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#timetableCard"><i class="fa-solid fa-clock"></i> Timetable</a></li>
+        <li><a href="#eventsCard"><i class="fa-solid fa-calendar-days"></i> Upcoming Events</a></li>
+        <li><a href="#notificationsCard"><i class="fa-solid fa-bell"></i> Notifications</a></li>
+        <li><a href="#scheduleCard"><i class="fa-solid fa-calendar-check"></i> Daily/Weekly Schedule</a></li>
+        <li><a href="#calendarCard"><i class="fa-solid fa-calendar-alt"></i> Academic Calendar</a></li>
+        <li><a href="#student-performance"><i class="fa-solid fa-chart-line"></i> Student Performance</a></li>
+        <li><a href="#course-resources-section"><i class="fa-solid fa-folder-open"></i> Course Resources</a></li>
+        <li><a href="#assignments"><i class="fa-solid fa-pen-to-square"></i> Assignments Portal</a></li>
+        <li><a href="#notices"><i class="fa-solid fa-newspaper"></i> Notice Board</a></li>
+        <li><a href="#todo-list"><i class="fa-solid fa-list-check"></i> To-Do List</a></li>
+        <li><a href="#ai-recommendations"><i class="fa-solid fa-robot"></i> AI Recommendations</a></li>
+        <li><a href="login.html" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Dashboard Content -->
+  <div class="dashboard-content">
+    <header class="dashboard-header">
+      <h1>Welcome, Teacher!</h1>
+      <p>Manage your classes, assignments, and notices effectively.</p>
+    </header>
+
+    <div class="cards-grid">
+      <!-- Timetable -->
+      <div class="card" id="timetableCard">
+        <h3>🕒 Timetable</h3>
+        <p>No timetable uploaded yet.</p>
+      </div>
+
+      <!-- Events -->
+      <div class="card" id="eventsCard">
+        <h3>📅 Upcoming Events</h3>
+        <p>No upcoming events.</p>
+      </div>
+
+      <!-- Notifications -->
+      <div class="card" id="notificationsCard">
+        <h3>🔔 Notifications</h3>
+        <p>No notifications at this moment.</p>
+      </div>
+
+      <!-- Daily/Weekly Schedule -->
+      <div class="card" id="scheduleCard">
+        <h3>📆 Daily/Weekly Schedule</h3>
+        <p>No schedule uploaded yet.</p>
+      </div>
+
+      <!-- Academic Calendar -->
+      <div class="card" id="calendarCard">
+        <h3>🗓️ Academic Calendar</h3>
+        <p>Exam timetable will be updated here.</p>
+      </div>
+    
+    <!-- Student Performance Section -->
+    <div class="dashboard-section tall-section" id="student-performance">
+      <h3>Student Performance Overview</h3>
+      <div class="performance-stats single-row">
+        <div class="stat-card">
+          <h3>Class Average Grade</h3>
+          <p>A2</p>
+        </div>
+        <div class="stat-card">
+          <h3>Attendance Rate</h3>
+          <p>93%</p>
+        </div>
+        <div class="stat-card">
+          <h3>Assignments Completed</h3>
+          <p>87%</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Course Resources -->
+    <div class="dashboard-section tall-section" id="course-resources-section">
+      <h3>Course Material &amp; Resources</h3>
+      <div class="course-resources-container">
+        <ul class="resource-list">
+          <li>
+            <span class="resource-name">Syllabus.pdf</span>
+            <a href="#" class="resource-download">Download</a>
+          </li>
+          <li>
+            <span class="resource-name">Chapter 1 Notes.docx</span>
+            <a href="#" class="resource-download">Download</a>
+          </li>
+          <li>
+            <span class="resource-name">Assignments.zip</span>
+            <a href="#" class="resource-download">Download</a>
+          </li>
+        </ul>
+        <div class="upload-resource">
+          <label for="file-upload" class="upload-label">
+            <span>Upload New Resource</span>
+            <input type="file" id="file-upload" class="file-input">
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Assignments Section -->
+    <div class="card section glass-section" id="assignments">
+      <h3>📝 Assignments Portal</h3>
+      <input type="text" id="assignmentTitle" placeholder="Assignment Title">
+      <input type="text" id="assignmentDue" placeholder="Due Date (YYYY-MM-DD)">
+      <div class="btn-group">
+        <button id="postAssignmentBtn">Post Assignment</button>
+        <button id="resetAssignmentsBtn" class="reset-btn">Reset</button>
+      </div>
+      <ul id="assignmentList">
+        <li class="assignment-card">
+          <div class="assignment-info">
+            <span class="assignment-title">Math Homework 3</span>
+            <span class="due-date due-soon">Due: 2025-10-31</span>
+            <span class="assignment-status status-pending">Pending</span>
+          </div>
+          <div class="assignment-progress">
+            <div class="progress-bar" style="width: 40%"></div>
+            <span class="progress-label">2/5 submissions</span>
+          </div>
+          <div class="assignment-actions">
+            <button class="action-btn mark-complete">✓</button>
+            <button class="action-btn view">👁️</button>
+            <button class="action-btn delete">🗑️</button>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Notices Section -->
+    <div class="card section glass-section" id="notices">
+      <h3>📌 Notice Board</h3>
+      <input type="text" id="noticeTitle" placeholder="Notice Title">
+      <div class="btn-group">
+        <button id="postNoticeBtn">Post Notice</button>
+        <button id="resetNoticesBtn" class="reset-btn">Reset Notices</button>
+      </div>
+      <ul id="noticeList">
+        <li class="notice-card">
+          <div class="notice-info">
+            <span class="notice-title">Parent Meeting Scheduled</span>
+            <span class="notice-date important">2025-11-05</span>
+            <span class="notice-status status-active">Active</span>
+          </div>
+          <div class="notice-desc">PTA meeting will be held in Room 101 at 3:30 PM.</div>
+          <div class="notice-actions">
+            <button class="action-btn view">👁️</button>
+            <button class="action-btn delete">🗑️</button>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- To-Do List Section -->
+    <div class="card section glass-section" id="todo-list">
+      <h3>✅ Teacher's To-Do List</h3>
+      <div class="todo-add">
+        <input type="text" id="todoInput" placeholder="Add new task…">
+        <button id="addTodoBtn">Add</button>
+      </div>
+      <ul id="todoItems">
+        <li class="todo-item">
+          <label>
+            <input type="checkbox" checked>
+            <span class="task-label">Grade Assignment 3</span>
+          </label>
+          <button class="todo-delete">🗑️</button>
+        </li>
+        <li class="todo-item">
+          <label>
+            <input type="checkbox">
+            <span class="task-label">Plan Friday's lesson</span>
+          </label>
+          <button class="todo-delete">🗑️</button>
+        </li>
+        <li class="todo-item">
+          <label>
+            <input type="checkbox">
+            <span class="task-label">Attend department meeting</span>
+          </label>
+          <button class="todo-delete">🗑️</button>
+        </li>
+      </ul>
+    </div>
+
+    <!-- AI Recommendations Section -->
+    <div class="card section glass-section wide-card" id="ai-recommendations">
+      <h3>🤖 AI Recommendations</h3>
+      <div class="ai-reco-grid">
+        <div class="ai-reco-item reco-top-left">
+          <span class="reco-title">Remedial Worksheet for Algebra</span>
+          <span class="reco-badge badge-weak">Based on: Weakness in quadratic equations</span>
+          <span class="reco-analytics">
+            <span class="effectiveness">Effectiveness: <strong>80%</strong></span>
+            <span class="engagement">
+              Engagement: <progress value="13" max="25"></progress> 13/25
+            </span>
+            <span class="trend up">⬈ Improving</span>
+          </span>
+          <div class="reco-actions">
+            <button class="reco-action auto-assign">Auto-Assign</button>
+            <button class="reco-action generate-quiz">Generate Quiz</button>
+            <button class="reco-action set-reminder">Set Reminder</button>
+          </div>
+        </div>
+
+        <div class="ai-reco-item reco-top-right">
+          <span class="reco-title">Project Idea: AI Chatbot</span>
+          <span class="reco-badge badge-enrich">Based on: Advanced coding group</span>
+          <span class="reco-analytics">
+            <span class="effectiveness">Effectiveness: <strong>92%</strong></span>
+            <span class="engagement">
+              Engagement: <progress value="19" max="20"></progress> 19/20
+            </span>
+            <span class="trend stable">⬌ Stable</span>
+          </span>
+          <div class="reco-actions">
+            <button class="reco-action auto-assign">Auto-Assign</button>
+            <button class="reco-action generate-quiz">Generate Quiz</button>
+            <button class="reco-action set-reminder">Set Reminder</button>
+          </div>
+        </div>
+
+        <div class="ai-reco-item reco-bottom">
+          <span class="reco-title">Extra Reading: Ethics in AI PDF</span>
+          <span class="reco-badge badge-enrich">For: Early finishers</span>
+          <span class="reco-analytics">
+            <span class="effectiveness">Effectiveness: <strong>76%</strong></span>
+            <span class="engagement">
+              Engagement: <progress value="8" max="16"></progress> 8/16
+            </span>
+            <span class="trend down">⬊ Needs Attention</span>
+          </span>
+          <div class="reco-actions">
+            <button class="reco-action auto-assign">Auto-Assign</button>
+            <button class="reco-action generate-quiz">Generate Quiz</button>
+            <button class="reco-action set-reminder">Set Reminder</button>
+          </div>
+        </div>
+
+        <div class="ai-reco-item reco-bottom-right">
+          <span class="reco-title">Practice Test: Data Structures</span>
+          <span class="reco-badge badge-weak">Based on: Low test scores in arrays</span>
+          <span class="reco-analytics">
+            <span class="effectiveness">Effectiveness: <strong>85%</strong></span>
+            <span class="engagement">
+              Engagement: <progress value="15" max="25"></progress> 15/25
+            </span>
+            <span class="trend up">⬈ Improving</span>
+          </span>
+          <div class="reco-actions">
+            <button class="reco-action auto-assign">Auto-Assign</button>
+            <button class="reco-action generate-quiz">Generate Quiz</button>
+            <button class="reco-action set-reminder">Set Reminder</button>
+          </div>
+        </div>
+      </div>
+      <div id="ai-reco-toast" style="display:none;"></div>
+    </div>
+
+  </div>
+
+  <script src="dashboard_teacher.js"></script>
+</body>
+</html>

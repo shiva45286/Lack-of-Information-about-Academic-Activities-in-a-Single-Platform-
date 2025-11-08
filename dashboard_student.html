@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - Academic Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h2>Student Hub</h2>
+    </div>
+    <nav>
+      <ul>
+       <ul>
+  <li><a href="#timetableCard" class="sidebar-link"><i class="fa-solid fa-clock"></i> Timetable</a></li>
+  <li><a href="#eventsCard" class="sidebar-link"><i class="fa-solid fa-calendar-days"></i> Upcoming Events</a></li>
+  <li><a href="#notificationsCard" class="sidebar-link"><i class="fa-solid fa-bell"></i> Notifications</a></li>
+  <li><a href="#scheduleCard" class="sidebar-link"><i class="fa-solid fa-calendar-check"></i> Daily/Weekly Schedule</a></li>
+  <li><a href="#calendarCard" class="sidebar-link"><i class="fa-solid fa-calendar-alt"></i> Academic Calendar</a></li>
+  <li><a href="#assignmentsCard" class="sidebar-link"><i class="fa-solid fa-pen-to-square"></i> Assignments</a></li>
+  <li><a href="#noticesCard" class="sidebar-link"><i class="fa-solid fa-newspaper"></i> Notice Board</a></li>
+ <li>
+  <a href="#progressCard" class="sidebar-link">
+    <i class="fa-solid fa-chart-line"></i> Progress Report
+  </a>
+</li>
+
+ <li>
+  <a href="#clubsCard" class="sidebar-link">
+    <i class="fa-solid fa-users"></i> Student Clubs
+  </a>
+</li>
+
+  <li><a href="#quoteCard" class="sidebar-link"><i class="fa-solid fa-quote-left"></i> Daily Quote</a></li>
+    <li><a href="#recommendedCourses" class="sidebar-link"><i class="fa-solid fa-newspaper"></i> Recommendations Courses</a></li>
+
+
+  <li><a href="#" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+</ul>
+
+
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Dashboard Content -->
+  <div class="dashboard-content">
+    <header class="dashboard-header">
+      <h1>Welcome, Student!</h1>
+      <p>Keep track of your academic activities efficiently.</p>
+    </header>
+
+    <div class="cards-grid">
+
+      <!-- Timetable -->
+      <div class="card" id="timetableCard">
+        <h3>🕒 Timetable</h3>
+      </div>
+
+      <!-- Upcoming Events -->
+      <div class="card" id="eventsCard">
+        <h3>📅 Upcoming Events</h3>
+      </div>
+
+      <!-- Notifications -->
+      <div class="card" id="notificationsCard">
+        <h3>🔔 Notifications</h3>
+      </div>
+
+      <!-- Daily/Weekly Schedule -->
+      <div class="card" id="scheduleCard">
+        <h3>📆 Daily/Weekly Schedule</h3>
+      </div>
+
+      <!-- Academic Calendar -->
+      <div class="card" id="calendarCard">
+        <h3>🗓️ Academic Calendar</h3>
+      </div>
+
+<!-- Daily Quote -->
+<div class="card" id="quoteCard">
+  <h3>🌟 Daily Quote</h3>
+  <blockquote style="font-size:1.09rem;font-style:italic;color:#2c3742;line-height:1.6;text-align:center;margin:18px 0 6px 0;">
+    "Success is not the key to happiness. Happiness is the key to success. If you love what you are doing, you will be successful."
+  </blockquote>
+  <div style="text-align:right;width:100%;font-size:0.94rem;color:#307acc;">— Albert Schweitzer</div>
+  
+  <blockquote style="font-size:1.09rem;font-style:italic;color:#2c3742;line-height:1.6;text-align:center;margin:24px 0 6px 0;">
+    "The future belongs to those who believe in the beauty of their dreams."
+  </blockquote>
+  <div style="text-align:right;width:100%;font-size:0.94rem;color:#307acc;">— Eleanor Roosevelt</div>
+  
+  <blockquote style="font-size:1.09rem;font-style:italic;color:#2c3742;line-height:1.6;text-align:center;margin:24px 0 6px 0;">
+    "Don’t watch the clock; do what it does. Keep going."
+  </blockquote>
+  <div style="text-align:right;width:100%;font-size:0.94rem;color:#307acc;">— Sam Levenson</div>
+</div>
+
+
+
+ <!-- Assignments -->
+      <div class="card" id="assignmentsCard">
+        <h3>📝 Assignments</h3>
+        <ul id="studentAssignmentsList"></ul>
+      </div>
+
+  
+         <!-- Notice Board -->
+      <div class="card" id="noticesCard">
+        <h3>📌 Notice Board</h3>
+        <ul id="studentNoticesList"></ul>
+      </div>
+
+    
+  <!-- Recommended Courses/Resources Panel -->
+<div class="dashboard-card" id="recommendedCourses">
+  <h2>
+    <i class="fas fa-robot"></i> Recommended Courses & Resources (AI/Data Science)
+  </h2>
+  <ul id="recommendationList">
+    <!-- Recommendations will be inserted here by JS -->
+  </ul>
+  <button id="refreshRecommendation" class="btn-primary">
+    Refresh Recommendations
+  </button>
+</div>
+
+
+      
+<!--Student Clubs And Progress Report-->
+  <style>
+    body {
+      background: #f3f8fc;
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .dashboard-row {
+      display: flex;
+      flex-direction: row;
+      gap: 25px;
+      max-width: 1000px;
+      margin: 38px auto 0 auto;
+      padding: 0 12px;
+      align-items: flex-start;
+    }
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 2px 18px rgba(60,60,110,0.12);
+      padding: 32px 26px;
+      width: 100%;
+      max-width: 580px;
+      box-sizing: border-box;
+      flex: 1 1 0;
+      
+    }
+    /* Clubs styling: smaller cards */
+    .student-clubs h2 { font-size: 2rem; font-weight: 700; margin-bottom: 26px; color: #7a36c7; text-align: center;  }
+    .club-list { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 16px; }
+    .club-card {
+      background: #f8fafe;
+      border-radius: 13px;
+      box-shadow: 0 1px 7px rgba(50,90,150,0.08);
+      width: 200px;
+      height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      margin: 0 auto;
+      text-align: center;
+     transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+     
+}
+
+.club-card:hover {
+  transform: translateY(-7px) scale(1.03);
+  box-shadow: 0 6px 22px rgba(52,122,247,0.18);
+  background: #eaf4ff;
+}
+
+
+    .club-card img.club-logo {
+      height: 42px;
+      width: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #e7ecf3;
+      margin-bottom: 12px;
+      margin-top: 5px;
+    }
+    .club-info { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .club-info h3 {
+      font-size: 0.98rem;
+      font-weight: 660;
+      color: #204788;
+      margin: 0 0 6px 0;
+    }
+    .faculty {
+      font-size: 0.89rem;
+      color: #307acc;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .join-btn {
+      padding: 5px 14px;
+      border-radius: 7px;
+      background: #347af7;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 5px;
+      transition: background 0.17s;
+    }
+    .join-btn:hover { background: #245ac7; }
+    .club-card.center { grid-column: 1 / span 2; margin-left: auto; margin-right: auto; }
+
+
+/* Responsive: stack on small screens */
+@media (max-width:1000px){
+  .dashboard-row { flex-direction: column; gap: 28px;}
+  .club-list {grid-template-columns:1fr;}
+  .card {max-width: 98vw;}
+  .club-card, .progress-report {width:95vw; max-width:220px; height:200px;}
+  .club-card.center {grid-column:auto;}
+}
+  </style>
+
+
+
+
+
+
+<div class="dashboard-row">
+  <div class="card student-clubs" id="clubsCard">
+      <h2>Student Clubs</h2>
+      <div class="club-list">
+        <div class="club-card">
+          <img src="images/coding.png" alt="Coding Club Logo" class="club-logo">
+          <div class="club-info">
+            <h3>Coding Club</h3>
+            <div class="faculty">Faculty: Prof. A. Verma</div>
+            <button class="join-btn">Join</button>
+          </div>
+        </div>
+        <div class="club-card">
+          <img src="images/robotics.jpg" alt="Robotics Club Logo" class="club-logo">
+          <div class="club-info">
+            <h3>Robotics Club</h3>
+            <div class="faculty">Faculty: Dr. S. Khan</div>
+            <button class="join-btn">Join</button>
+          </div>
+        </div>
+        <div class="club-card">
+          <img src="images/literary.png" alt="Literary Society Logo" class="club-logo">
+          <div class="club-info">
+            <h3>Literary Society</h3>
+            <div class="faculty">Faculty: Ms. R. Sharma</div>
+            <button class="join-btn">Join</button>
+          </div>
+        </div>
+        <div class="club-card">
+          <img src="images/Photography-Club.jpg" alt="Photography Club Logo" class="club-logo">
+          <div class="club-info">
+            <h3>Photography Club</h3>
+            <div class="faculty">Faculty: Mr. T. Roy</div>
+            <button class="join-btn">Join</button>
+          </div>
+        </div>
+        <div class="club-card center">
+          <img src="images/drama.webp" alt="Drama Club Logo" class="club-logo">
+          <div class="club-info">
+            <h3>Drama Club</h3>
+            <div class="faculty">Faculty: Mrs. L. Menon</div>
+            <button class="join-btn">Join</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+     <!-- Club Join Form Modal -->
+      <div id="clubJoinModal" style="display:none; position:fixed; z-index:1000; left:0; top:0; width:100vw; height:100vh; background:rgba(0,0,0,0.4);">
+        <div style="background:#fff; margin:5% auto; padding:24px 18px 16px 18px; border-radius:8px; width:94%; max-width:370px; box-shadow:0 4px 24px rgba(0,0,0,0.1); position:relative;">
+          <span id="closeModalBtn" style="position:absolute; right:16px; top:12px; font-size:26px; color:#888; cursor:pointer;">&times;</span>
+          <h2 style="margin-top:0;">Join Club</h2>
+          <form id="joinClubForm">
+            <label>Name:<br><input type="text" name="name" required style="width:100%;margin-bottom:8px;"></label>
+            <label>Email:<br><input type="email" name="email" required style="width:100%;margin-bottom:8px;"></label>
+            <label>Year:<br>
+              <select name="year" required style="width:100%;margin-bottom:8px;">
+                <option value="">Select year</option>
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+                <option>4th Year</option>
+              </select>
+            </label>
+            <label>Why do you want to join?<br>
+              <textarea name="reason" rows="2" required style="width:100%;margin-bottom:10px;"></textarea>
+            </label>
+            <input type="hidden" name="club" id="clubNameInput">
+            <button type="submit" style="width:100%; background:#228be6; color:#fff; border:none; padding:8px 0; border-radius: 4px; margin-top:10px;">Apply</button>
+          </form>
+          <div id="confirmationMsg" style="display:none; margin-top:15px; font-weight:600; color:#188038;">Application submitted!</div>
+        </div>
+      </div>
+  
+
+
+
+
+
+
+<!--Progress report -->
+  <style>
+    body {
+      background: #f3f8fc;
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .main-progress-card {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 2px 18px rgba(60,60,110,0.12);
+      padding: 32px 18px 28px 18px;
+      max-width: 560px;
+      margin: 42px auto 0 auto; /* Remove vertical offset for top alignment */
+     transition: box-shadow 0.3s, transform 0.3s, background 0.3s;
+    
+}
+
+.main-progress-card:hover {
+  box-shadow: 0 8px 36px rgba(52, 122, 247, 0.17);
+  transform: translateY(-5px) scale(1.015);
+  background: #f3faff;
+}
+
+    .main-progress-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #7a36c7;
+      text-align: center;
+      margin-bottom: 28px;
+      letter-spacing: 0.5px;
+    }
+    .progress-club-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px 30px;
+      justify-content: center;
+    }
+    .progress-report-card {
+      background: #f8fafe;
+      border-radius: 13px;
+      box-shadow: 0 1px 7px rgba(50,90,150,0.08);
+      width: 200px;
+      height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      margin: 0 auto;
+      text-align: center;
+      padding: 0 10px;
+     transition: transform 0.3s, box-shadow 0.3s;
+}
+.progress-report-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 6px 24px rgba(52, 122, 247, 0.20);
+  background: #eef6ff;
+}
+
+    .progress-title {
+      font-size: 1.09rem;
+      font-weight: 680;
+      color: #204788;
+      margin-bottom: 6px;
+      margin-top: 2px;
+      letter-spacing: 0.04em;
+    }
+    .progress-list {
+      width: 100%;
+      list-style: none;
+      padding: 0;
+      margin: 0 0 4px 0;
+    }
+    .progress-item {
+      margin-bottom: 4px;
+      width: 100%;
+    }
+    .progress-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.89rem;
+      color: #204788;
+      font-weight: 540;
+    }
+    .progress-bar-bg {
+      height: 8px;
+      border-radius: 6px;
+      background: #eceef3;
+      width: 100%;
+      margin-bottom: 1px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 8px;
+      border-radius: 6px;
+      background: linear-gradient(90deg,#347af7,#48cafe);
+      width: 0;
+      min-width: 0;
+      transition: width 0.7s cubic-bezier(.4,1.7,.7,1);
+    }
+    .progress-score {
+      color: #307acc;
+      font-size: 0.9rem;
+    }
+    .overall-summary {
+      margin-top: 4px;
+      background: #f8fafe;
+      border-radius: 8px;
+      padding: 4px 0;
+      font-size: 0.97rem;
+      color: #1f4a88;
+      font-weight: 600;
+    }
+    @media (max-width:600px) {
+      .main-progress-card { padding: 18px 2vw; }
+      .main-progress-title { font-size: 1.3rem; }
+      .progress-club-list { grid-template-columns: 1fr; }
+      .progress-report-card { width:95vw; max-width:220px; height:200px;}
+    }
+
+
+    .dashboard-two-cols {
+  display: flex;
+  flex-direction: row;
+  gap: 32px;         /* or your desired gap */
+  align-items: flex-start; /* This aligns the top edge of both cards */
+  width: 100%;
+  justify-content: center;
+}
+.student-clubs,
+.main-progress-card {
+  margin-top: 0;    /* remove different margins */
+}
+@media (max-width:900px){
+  .dashboard-two-cols {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+
+  </style>
+  <script>
+    window.onload = function() {
+      var bars = document.querySelectorAll('.progress-bar');
+      bars.forEach(function(bar) {
+        var w = bar.getAttribute('data-width');
+        bar.style.width = w;
+      });
+    };
+  </script>
+
+
+
+   <!-- Single Progress Report Card containing all sub-cards in grid style -->
+<div class="main-progress-card" id="progressCard">
+  <div class="main-progress-title">Progress Report</div>
+  <div class="progress-club-list">
+      <!-- Academics Card -->
+      <div class="progress-report-card">
+        <div class="progress-title">Academics</div>
+        <ul class="progress-list">
+          <li class="progress-item">
+            <div class="progress-label-row">
+              <span>Data Structures</span>
+              <span class="progress-score">82/100</span>
+            </div>
+            <div class="progress-bar-bg"><div class="progress-bar" data-width="82%"></div></div>
+          </li>
+          <li class="progress-item">
+            <div class="progress-label-row">
+              <span>AI Fundamentals</span>
+              <span class="progress-score">90/100</span>
+            </div>
+            <div class="progress-bar-bg"><div class="progress-bar" data-width="90%"></div></div>
+          </li>
+          <li class="progress-item">
+            <div class="progress-label-row">
+              <span>Python Programming</span>
+              <span class="progress-score">93/100</span>
+            </div>
+            <div class="progress-bar-bg"><div class="progress-bar" data-width="93%"></div></div>
+          </li>
+        </ul>
+        <div class="overall-summary">Avg: <b>88.3%</b></div>
+      </div>
+      <!-- Attendance Card -->
+      <div class="progress-report-card">
+        <div class="progress-title">Attendance</div>
+        <ul class="progress-list">
+          <li class="progress-item">
+            <div class="progress-label-row">
+              <span>Overall Attendance</span>
+              <span class="progress-score">97%</span>
+            </div>
+            <div class="progress-bar-bg"><div class="progress-bar" data-width="97%"></div></div>
+          </li>
+          <li class="progress-item">
+            <div class="progress-label-row">
+              <span>Labs</span>
+              <span class="progress-score">92%</span>
+            </div>
+            <div class="progress-bar-bg"><div class="progress-bar" data-width="92%"></div></div>
+          </li>
+        </ul>
+        <div class="overall-summary">Avg: <b>94.5%</b></div>
+      </div>
+      <!-- Extracurriculars Card -->
+      <div class="progress-report-card">
+        <div class="progress-title">Extracurriculars</div>
+        <ul class="progress-list">
+          <li class="progress-item">
+            <div class="progress-label-row">
+              <span>Coding Club Participation</span>
+              <span class="progress-score">78%</span>
+            </div>
+            <div class="progress-bar-bg"><div class="progress-bar" data-width="78%"></div></div>
+          </li>
+          <li class="progress-item">
+            <div class="progress-label-row">
+              <span>Hackathon Achievements</span>
+              <span class="progress-score">60%</span>
+            </div>
+            <div class="progress-bar-bg"><div class="progress-bar" data-width="60%"></div></div>
+          </li>
+        </ul>
+        <div class="overall-summary">Avg: <b>69.0%</b></div>
+      </div>
+      <!-- Projects Card -->
+      <div class="progress-report-card">
+        <div class="progress-title">Projects</div>
+        <ul class="progress-list">
+          <li class="progress-item">
+            <div class="progress-label-row">
+              <span>Completed</span>
+              <span class="progress-score">4/5</span>
+            </div>
+            <div class="progress-bar-bg"><div class="progress-bar" data-width="80%"></div></div>
+          </li>
+          <li class="progress-item">
+            <div class="progress-label-row">
+              <span>In Progress</span>
+              <span class="progress-score">1/5</span>
+            </div>
+            <div class="progress-bar-bg"><div class="progress-bar" data-width="20%"></div></div>
+          </li>
+        </ul>
+        <div class="overall-summary">Progress: <b>80%</b></div>
+      </div>
+      <!-- Communication Skills Card -->
+      <div class="progress-report-card">
+        <div class="progress-title">Communication Skills</div>
+        <ul class="progress-list">
+          <li class="progress-item">
+            <div class="progress-label-row">
+              <span>Presentations</span>
+              <span class="progress-score">88%</span>
+            </div>
+            <div class="progress-bar-bg"><div class="progress-bar" data-width="88%"></div></div>
+          </li>
+          <li class="progress-item">
+            <div class="progress-label-row">
+              <span>Group Discussions</span>
+              <span class="progress-score">75%</span>
+            </div>
+            <div class="progress-bar-bg"><div class="progress-bar" data-width="75%"></div></div>
+          </li>
+        </ul>
+        <div class="overall-summary">Avg: <b>81.5%</b></div>
+      </div>
+      <!-- Certifications Card -->
+      <div class="progress-report-card">
+        <div class="progress-title">Certifications</div>
+        <ul class="progress-list">
+          <li class="progress-item">
+            <div class="progress-label-row">
+              <span>Python Course</span>
+              <span class="progress-score">Completed</span>
+            </div>
+            <div class="progress-bar-bg"><div class="progress-bar" data-width="100%"></div></div>
+          </li>
+          <li class="progress-item">
+            <div class="progress-label-row">
+              <span>AI Course</span>
+              <span class="progress-score">Ongoing</span>
+            </div>
+            <div class="progress-bar-bg"><div class="progress-bar" data-width="50%"></div></div>
+          </li>
+        </ul>
+        <div class="overall-summary">Status: <b>2 Courses</b></div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+<!-- Chatbot Widget (HTML + CSS + JS) -->
+<style>
+  #chatbot-launcher {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+  }
+  #chatbot-launcher button {
+    background: #3687ff;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    font-size: 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    cursor: pointer;
+  }
+  #chatbot-window {
+    display: none;  /* Hidden by default */
+    position: fixed;
+    bottom: 90px;
+    right: 24px;
+    width: 320px;
+    height: 430px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+    z-index: 10000;
+    overflow: hidden;
+    flex-direction: column;
+  }
+  #chatbot-header {
+    background: #3687ff;
+    padding: 12px 16px;
+    color: white;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #chatbot-close {
+    cursor: pointer;
+    font-size: 20px;
+    margin-left: 10px;
+  }
+  #chatbot-messages {
+    padding: 16px;
+    height: 320px;
+    overflow-y: auto;
+    font-size: 15px;
+    background: #fafcff;
+  }
+  .chatbot-user {
+    text-align: right;
+    margin-top: 10px;
+  }
+  .chatbot-user span {
+    background: #3687ff;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 15px 15px 2px 15px;
+    display: inline-block;
+    max-width: 80%;
+    word-break: break-word;
+  }
+  .chatbot-bot {
+    text-align: left;
+    margin-top: 10px;
+  }
+  .chatbot-bot span {
+    background: #e6efff;
+    color: #222;
+    padding: 8px 16px;
+    border-radius: 15px 15px 15px 2px;
+    display: inline-block;
+    max-width: 80%;
+    word-break: break-word;
+  }
+  #chatbot-form {
+    display: flex;
+    gap: 5px;
+    padding: 8px 12px;
+    background: #fafcff;
+  }
+  #chatbot-input {
+    flex: 1;
+    border-radius: 16px;
+    padding: 8px;
+    border: 1px solid #ddd;
+  }
+  #chatbot-form button {
+    background: #3687ff;
+    color: #fff;
+    border: none;
+    padding: 0 18px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 15px;
+  }
+</style>
+
+<div id="chatbot-launcher">
+  <button id="chatbot-launch-btn" title="Chat with Student Chatbot">💬</button>
+</div>
+
+<div id="chatbot-window">
+  <div id="chatbot-header">
+    <span>Student Chatbot</span>
+    <span id="chatbot-close" title="Close">✖</span>
+  </div>
+  <div id="chatbot-messages"></div>
+  <form id="chatbot-form">
+    <input type="text" id="chatbot-input" placeholder="Type a message..." required />
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+  // Dashboard Data
+  const dashboardInfo = {
+    timetable: "Today's timetable: 9 AM - Math, 11 AM - Physics, 2 PM - AI Lab.",
+    events: "Upcoming event: Hackathon next Friday.",
+    noticeBoard: "Notice Board: Mid-sem exams from Nov 5th.",
+    studentName: "Alex",
+    marks: "Math: 95, Physics: 90, AI: 92",
+    attendance: "Attendance: 98%",
+    projects: "Project: Academic Activities Platform (status: ongoing)"
+  };
+
+  // Show chatbot
+  document.getElementById('chatbot-launch-btn').onclick = function() {
+    document.getElementById('chatbot-window').style.display = 'flex';
+  };
+
+  // Hide chatbot
+  document.getElementById('chatbot-close').onclick = function() {
+    document.getElementById('chatbot-window').style.display = 'none';
+  };
+
+  // Chatbot message handling
+  document.getElementById('chatbot-form').onsubmit = function(e) {
+    e.preventDefault();
+    const input = document.getElementById('chatbot-input');
+    const messages = document.getElementById('chatbot-messages');
+    const userMsg = input.value.trim();
+    if (userMsg === '') return;
+
+    // Show user's message
+    const userBubble = `<div class="chatbot-user"><span>${userMsg}</span></div>`;
+    messages.innerHTML += userBubble;
+    input.value = '';
+
+    setTimeout(() => {
+      let botReply = "I'm here to help! Try commands like 'Show timetable', 'Upcoming events', 'Notice Board', 'Marks', 'Attendance', 'Project status', 'My name'.";
+
+      // Enhanced Bot Response Logic
+      if (/timetable/i.test(userMsg)) botReply = dashboardInfo.timetable;
+      else if (/event/i.test(userMsg)) botReply = dashboardInfo.events;
+      else if (/notice|board/i.test(userMsg)) botReply = dashboardInfo.noticeBoard;
+      else if (/help|support/i.test(userMsg)) botReply = "Ask about classes, events, marks, attendance, or your project!";
+      else if (/name|who am i|student/i.test(userMsg)) botReply = "Your name is: " + dashboardInfo.studentName;
+      else if (/marks|score|result/i.test(userMsg)) botReply = "Marks: " + dashboardInfo.marks;
+      else if (/attendance/i.test(userMsg)) botReply = dashboardInfo.attendance;
+      else if (/project|status/i.test(userMsg)) botReply = dashboardInfo.projects;
+
+      const botBubble = `<div class="chatbot-bot"><span>${botReply}</span></div>`;
+      messages.innerHTML += botBubble;
+      messages.scrollTop = messages.scrollHeight;
+    }, 600);
+  };
+
+  // Optional: Hide chatbot on page load
+  window.onload = function() {
+    document.getElementById('chatbot-window').style.display = 'none';
+  };
+</script>
+
+
+
+
+  
+
+
+
+<script src="dashboard.js"></script>
+</body>
+</html>

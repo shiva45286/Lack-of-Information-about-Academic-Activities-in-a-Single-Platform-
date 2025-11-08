@@ -1,0 +1,667 @@
+
+Login With Face Unlock
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Centralized Academic Activities Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f8;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            min-height: 600px;
+        }
+
+        .illustration-section {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .illustration-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .illustration-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .illustration-img {
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 30px;
+        }
+
+        .illustration-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1565c0;
+            margin-bottom: 12px;
+        }
+
+        .illustration-subtitle {
+            font-size: 16px;
+            color: #424242;
+            line-height: 1.6;
+        }
+
+        .login-section {
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .brand-logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 24px;
+        }
+
+        .brand-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1565c0;
+        }
+
+        .welcome-text {
+            margin-bottom: 30px;
+        }
+
+        .welcome-text h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .welcome-text p {
+            font-size: 15px;
+            color: #64748b;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 15px;
+            color: #1e293b;
+            transition: all 0.3s;
+            background: #f8fafc;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #1565c0;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(21, 101, 192, 0.1);
+        }
+
+        .forgot-link {
+            text-align: right;
+            margin-top: 8px;
+        }
+
+        .forgot-link a {
+            font-size: 13px;
+            color: #1565c0;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .forgot-link a:hover {
+            text-decoration: underline;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #1565c0;
+        }
+
+        .remember-me label {
+            font-size: 14px;
+            color: #1e293b;
+            cursor: pointer;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(21, 101, 192, 0.3);
+            margin-bottom: 20px;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(21, 101, 192, 0.4);
+        }
+
+        .login-options {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .login-options p {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .social-login {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .social-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .social-btn:hover {
+            border-color: #1565c0;
+            transform: translateY(-2px);
+        }
+
+        .error-message {
+            background: #fee2e2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .success-message {
+            background: #d1fae5;
+            border: 1px solid #a7f3d0;
+            color: #059669;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .face-unlock-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .face-unlock-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+
+        @media (max-width: 968px) {
+            .login-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .illustration-section {
+                display: none;
+            }
+
+            .login-section {
+                padding: 40px 30px;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-wrapper {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-wrapper">
+        <!-- Illustration Section -->
+        <div class="illustration-section">
+            <div class="illustration-content">
+                <svg class="illustration-img" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Dashboard illustration -->
+                    <rect x="50" y="80" width="400" height="280" rx="12" fill="#ffffff" opacity="0.9"/>
+                    <rect x="70" y="100" width="160" height="100" rx="8" fill="#1565c0" opacity="0.2"/>
+                    <rect x="250" y="100" width="180" height="100" rx="8" fill="#1565c0" opacity="0.15"/>
+                    <rect x="70" y="220" width="360" height="60" rx="8" fill="#1565c0" opacity="0.1"/>
+                    
+                    <!-- Person 1 -->
+                    <circle cx="120" cy="200" r="30" fill="#1565c0"/>
+                    <rect x="105" y="230" width="30" height="50" rx="15" fill="#1565c0"/>
+                    
+                    <!-- Person 2 -->
+                    <circle cx="380" cy="200" r="30" fill="#0d47a1"/>
+                    <rect x="365" y="230" width="30" height="50" rx="15" fill="#0d47a1"/>
+                    
+                    <!-- Chart elements -->
+                    <line x1="90" y1="180" x2="120" y2="150" stroke="#1565c0" stroke-width="3"/>
+                    <line x1="120" y1="150" x2="150" y2="170" stroke="#1565c0" stroke-width="3"/>
+                    <line x1="150" y1="170" x2="180" y2="130" stroke="#1565c0" stroke-width="3"/>
+                    <circle cx="90" cy="180" r="5" fill="#1565c0"/>
+                    <circle cx="120" cy="150" r="5" fill="#1565c0"/>
+                    <circle cx="150" cy="170" r="5" fill="#1565c0"/>
+                    <circle cx="180" cy="130" r="5" fill="#1565c0"/>
+                </svg>
+                
+                <h2 class="illustration-title">Centralized Academic Activities Platform</h2>
+                <p class="illustration-subtitle">Streamline your educational activities with our comprehensive management system</p>
+            </div>
+        </div>
+
+        <!-- Login Form Section -->
+        <div class="login-section">
+            <div class="brand-header">
+                <div class="brand-logo">CA</div>
+                <div class="brand-name">Academic Platform</div>
+            </div>
+
+            <div class="welcome-text">
+                <h2>Welcome</h2>
+                <p>Please login to access your dashboard</p>
+            </div>
+
+            <div id="errorMessage" class="error-message"></div>
+            <div id="successMessage" class="success-message"></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="email">User Name</label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="text" 
+                            id="email" 
+                            class="form-input" 
+                            placeholder="Enter your username"
+                            required
+                        >
+                    </div>
+                    <div class="forgot-link">
+                        <a href="#">Forgot Username?</a>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            class="form-input" 
+                            placeholder="Enter your password"
+                            required
+                        >
+                    </div>
+                    <div class="forgot-link">
+                        <a href="#">Forgot Password?</a>
+                    </div>
+                </div>
+
+                <div class="remember-me">
+                    <input type="checkbox" id="remember" name="remember">
+                    <label for="remember">Keep Me Signed In 
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="vertical-align: middle;">
+                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                            <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/>
+                        </svg>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-login">Login</button>
+            </form>
+
+            <div class="login-options">
+                <p>Login Using</p>
+                <div class="social-login">
+                    <button class="social-btn" title="Facebook">
+                        <svg width="24" height="24" fill="#1877f2" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </button>
+                    <button class="social-btn" title="LinkedIn">
+                        <svg width="24" height="24" fill="#0077b5" viewBox="0 0 24 24">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                        </svg>
+                    </button>
+                    <button class="social-btn" title="Google">
+                        <svg width="24" height="24" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                        </svg>
+                    </button>
+                    <button class="social-btn" title="GitHub">
+                        <svg width="24" height="24" fill="#333" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </button>
+                    <button class="face-unlock-btn" onclick="openFaceUnlock()">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M8 1a2 2 0 0 0-2 2v2H5V3a3 3 0 1 1 6 0v2h-1V3a2 2 0 0 0-2-2zM5 6v3.1c0 .8.8 1.4 1.6 1.4h2.8c.8 0 1.6-.6 1.6-1.4V6H5zm2-1.5a.5.5 0 1 1 1 0 .5.5 0 0 1-1 0z"/>
+                        </svg>
+                        Face Unlock
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Handle form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+            const successMessage = document.getElementById('successMessage');
+            
+            // Hide previous messages
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+            
+            // Simple authentication
+            if (email === 'admin@local' && password === 'admin123') {
+                // Show success message
+                successMessage.textContent = '✓ Login successful! Redirecting to dashboard...';
+                successMessage.style.display = 'block';
+                
+                // Store login state
+                sessionStorage.setItem('isLoggedIn', 'true');
+                sessionStorage.setItem('userEmail', email);
+                sessionStorage.setItem('userRole', 'admin');
+                sessionStorage.setItem('userName', 'Admin User');
+                
+                // Redirect to admin dashboard
+                setTimeout(() => {
+                    window.location.href = 'http://127.0.0.1:5000/admin';
+                }, 1500);
+            } else {
+                // Show error message
+                errorMessage.textContent = '✗ Invalid username or password. Please try again.';
+                errorMessage.style.display = 'block';
+            }
+        });
+
+        // Check if already logged in
+        if (sessionStorage.getItem('isLoggedIn') === 'true') {
+            window.location.href = 'http://127.0.0.1:5000/admin';
+        }
+
+        // Face Unlock Modal
+        function openFaceUnlock() {
+            const modal = document.createElement('div');
+            modal.id = 'faceUnlockModal';
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 9999;
+                animation: fadeIn 0.3s;
+            `;
+
+            modal.innerHTML = `
+                <div style="background: white; border-radius: 20px; padding: 40px; width: 90%; max-width: 500px; text-align: center;">
+                    <h2 style="color: #1565c0; margin-bottom: 20px; font-size: 28px;">Face Authentication</h2>
+                    <p style="color: #64748b; margin-bottom: 30px; font-size: 15px;">Position your face within the frame</p>
+                    
+                    <div style="position: relative; width: 100%; max-width: 400px; margin: 0 auto 30px;">
+                        <video id="faceVideo" autoplay playsinline style="width: 100%; border-radius: 12px; background: #000;"></video>
+                        <canvas id="faceCanvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></canvas>
+                        <div id="faceFrame" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 200px; height: 250px; border: 3px solid #1565c0; border-radius: 50%; opacity: 0.5;"></div>
+                    </div>
+                    
+                    <div id="faceStatus" style="margin-bottom: 20px; font-size: 16px; font-weight: 600; color: #64748b;">
+                        Initializing camera...
+                    </div>
+                    
+                    <div style="display: flex; gap: 12px; justify-content: center;">
+                        <button onclick="closeFaceUnlock()" style="padding: 12px 24px; background: #e2e8f0; color: #1e293b; border: none; border-radius: 10px; font-weight: 600; cursor: pointer;">Cancel</button>
+                        <button id="captureBtn" onclick="captureFace()" disabled style="padding: 12px 24px; background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%); color: white; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; opacity: 0.5;">Capture</button>
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+            initFaceCamera();
+        }
+
+        function closeFaceUnlock() {
+            const modal = document.getElementById('faceUnlockModal');
+            const video = document.getElementById('faceVideo');
+            if (video && video.srcObject) {
+                video.srcObject.getTracks().forEach(track => track.stop());
+            }
+            if (modal) modal.remove();
+        }
+
+        async function initFaceCamera() {
+            const video = document.getElementById('faceVideo');
+            const status = document.getElementById('faceStatus');
+            const captureBtn = document.getElementById('captureBtn');
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { 
+                        width: { ideal: 640 },
+                        height: { ideal: 480 },
+                        facingMode: 'user'
+                    } 
+                });
+                
+                video.srcObject = stream;
+                status.textContent = '✓ Camera ready - Position your face';
+                status.style.color = '#059669';
+                captureBtn.disabled = false;
+                captureBtn.style.opacity = '1';
+
+                // Draw face detection frame overlay
+                drawFaceOverlay();
+            } catch (error) {
+                console.error('Camera error:', error);
+                status.textContent = '✗ Camera access denied';
+                status.style.color = '#dc2626';
+            }
+        }
+
+        function drawFaceOverlay() {
+            const canvas = document.getElementById('faceCanvas');
+            const ctx = canvas.getContext('2d');
+            const video = document.getElementById('faceVideo');
+
+            video.addEventListener('loadedmetadata', () => {
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+
+                function animate() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    
+                    // Draw scanning line effect
+                    const time = Date.now() / 1000;
+                    const lineY = (Math.sin(time * 2) + 1) / 2 * canvas.height;
+                    
+                    ctx.strokeStyle = '#1565c0';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(0, lineY);
+                    ctx.lineTo(canvas.width, lineY);
+                    ctx.stroke();
+
+                    requestAnimationFrame(animate);
+                }
+                animate();
+            });
+        }
+
+        function captureFace() {
+            const video = document.getElementById('faceVideo');
+            const status = document.getElementById('faceStatus');
+            const captureBtn = document.getElementById('captureBtn');
+
+            status.textContent = '🔍 Analyzing face...';
+            status.style.color = '#f59e0b';
+            captureBtn.disabled = true;
+            captureBtn.style.opacity = '0.5';
+
+            // Simulate face recognition processing
+            setTimeout(() => {
+                // Create capture canvas
+                const canvas = document.createElement('canvas');
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(video, 0, 0);
+
+                // Simulate successful face detection (demo mode)
+                status.textContent = '✓ Face recognized! Logging in...';
+                status.style.color = '#059669';
+
+                setTimeout(() => {
+                    // Store login state
+                    sessionStorage.setItem('isLoggedIn', 'true');
+                    sessionStorage.setItem('userEmail', 'admin@local');
+                    sessionStorage.setItem('userRole', 'admin');
+                    sessionStorage.setItem('userName', 'Admin User');
+                    sessionStorage.setItem('loginMethod', 'face');
+
+                    // Show success in main page
+                    closeFaceUnlock();
+                    const successMessage = document.getElementById('successMessage');
+                    successMessage.textContent = '✓ Face authentication successful! Redirecting...';
+                    successMessage.style.display = 'block';
+
+                    // Redirect to dashboard
+                    setTimeout(() => {
+                        window.location.href = 'http://127.0.0.1:5000/admin';
+                    }, 1500);
+                }, 1500);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

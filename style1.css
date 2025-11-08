@@ -1,0 +1,310 @@
+/* ================================================== */
+/*                    COMMON STYLES                  */
+/* ================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  margin: 8px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn.primary {
+  background: #2193b0;
+  color: white;
+}
+
+.btn.primary:hover {
+  background: #17687d;
+}
+
+.btn.secondary {
+  background: white;
+  color: #2193b0;
+}
+
+.btn.secondary:hover {
+  background: #ddd;
+}
+
+/* ================================================== */
+/*                   LANDING PAGE                     */
+/* ================================================== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #2193b0;
+  color: white;
+  padding: 15px 40px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar .logo {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.navbar nav a {
+  margin-left: 20px;
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.navbar nav .btn {
+  background: white;
+  color: #2193b0;
+  padding: 8px 15px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.navbar nav .btn:hover {
+  background: #17687d;
+  color: white;
+}
+
+/* Hero Section */
+.hero {
+  height: 90vh;
+  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+              url('https://picsum.photos/1920/1080?education') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+.hero-content h2 {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.hero-content p {
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+/* About Section */
+.about, .features {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.about h2, .features h2 {
+  margin-bottom: 20px;
+  font-size: 28px;
+  color: #2193b0;
+}
+
+.about p {
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Features Grid */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.feature-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0px 6px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 12px 20px rgba(0,0,0,0.2);
+}
+
+.feature-card h3 {
+  margin-bottom: 10px;
+  color: #17687d;
+}
+
+/* Footer */
+.footer {
+  background: #2193b0;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 40px;
+}
+
+/* ================================================== */
+/*               LOGIN/SIGNUP PAGE                   */
+/* ================================================== */
+
+/* Background Animation */
+body.login-body {
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(-45deg, #2193b0, #6dd5ed, #2193b0, #6dd5ed);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* Particle floating effect */
+.particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.particles::before, .particles::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  animation: float 6s ease-in-out infinite;
+}
+
+.particles::after {
+  left: 80%;
+  top: 60%;
+  width: 30px;
+  height: 30px;
+  animation-duration: 8s;
+}
+
+@keyframes float {
+  0% {transform: translateY(0) translateX(0);}
+  50% {transform: translateY(-50px) translateX(20px);}
+  100% {transform: translateY(0) translateX(0);}
+}
+
+/* Login Container */
+.login-container {
+  position: relative;
+  width: 380px;
+  height: 460px;
+  perspective: 1000px;
+  z-index: 10;
+}
+
+/* Form Boxes */
+.form-box {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.95);
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0px 15px 30px rgba(0,0,0,0.2);
+  backface-visibility: hidden;
+  transition: transform 0.8s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect around login card */
+.form-box:hover {
+  box-shadow: 0px 20px 40px rgba(0,0,0,0.35);
+}
+
+/* Flip effect */
+.login-box { transform: rotateY(0deg); }
+.signup-box { transform: rotateY(180deg); }
+.login-container.signup-mode .login-box { transform: rotateY(-180deg); }
+.login-container.signup-mode .signup-box { transform: rotateY(0deg); }
+
+/* Form content */
+.form-box h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #2193b0;
+}
+
+.form-box input {
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.form-box button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background: #2193b0;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.form-box button:hover {
+  background: #17687d;
+  transform: scale(1.05);
+}
+
+.form-box p {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.form-box a {
+  color: #2193b0;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.form-box a:hover {
+  text-decoration: underline;
+}
+
+/* Page fade-out animation */
+#pageContent.fade-out {
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+
+
+
+
+
+
+
+ 
